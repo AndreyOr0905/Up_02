@@ -1,0 +1,47 @@
+﻿<Window x:Class="ЧитайГород.WindowZakaz"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ЧитайГород"
+        mc:Ignorable="d"
+        Title="Окно заказов" Height="490" Width="800"
+        Icon="/Images/icon.ico">
+    <Grid>
+        <Label  Background="#ABCFCE" Content="Работа с заказами" HorizontalAlignment="Left" Margin="10,9,0,0" VerticalAlignment="Top" FontSize="14" FontWeight="Bold" FontFamily="Comic Sans MS"/>
+        <Button Content="Назад" Background = "#ABCFCE" HorizontalAlignment="Left" Margin="704,11,0,0" VerticalAlignment="Top" Height="28" Width="86" FontWeight="Bold" FontSize="14" FontFamily="Comic Sans MS" Click="Button_Click" />
+        <ListView x:Name="OrdersListView" Margin="10,48,10,74" Background="#ABCFCE" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" MouseDoubleClick="OrdersListView_MouseDoubleClick">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="{x:Type ListViewItem}">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Setter Property="Margin" Value="0,0,0,10"/>
+                    <Setter Property="Padding" Value="0"/>
+                    <Setter Property="Background" Value="White"/>
+                </Style>
+            </ListView.ItemContainerStyle>
+
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Background="White" Height="95">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="180"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Левая колонка: данные заказа -->
+                        <TextBlock Grid.Column="0" Text="{Binding orderArticle, StringFormat=Артикул заказа: \{0\}}" FontSize="14" FontWeight="Bold" Foreground="Black" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,6,10,0"/>
+                        <TextBlock Grid.Column="0" Text="{Binding statusName, StringFormat=Статус заказа: \{0\}}" Foreground="Black" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,28,10,0"/>
+                        <TextBlock Grid.Column="0" Text="{Binding pointAddress, StringFormat=Адрес пункта выдачи: \{0\}}" Foreground="Black" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,48,10,0"/>
+                        <TextBlock Grid.Column="0" Text="{Binding orderDate, StringFormat=Дата заказа: \{0\}}" Foreground="Black" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,68,10,0"/>
+
+                        <!-- Правая колонка: дата доставки -->
+                        <TextBlock Grid.Column="1" Text="Дата доставки" FontSize="13" FontWeight="Bold" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,24,0,0"/>
+                        <TextBlock Grid.Column="1" Text="{Binding deliveryDate}" FontSize="14" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,48,0,0"/>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        <Button x:Name="btn_add_order" Content="Добавить заказ" Background = "#ABCFCE" HorizontalAlignment="Left" Margin="13,414,0,0" VerticalAlignment="Top" Height="28" Width="133" FontWeight="Bold" FontSize="14" FontFamily="Comic Sans MS" Click="Button_Click_1" />
+        <Button x:Name="btn_del_order" Content="Удалить заказ" Background = "#ABCFCE" HorizontalAlignment="Left" Margin="151,414,0,0" VerticalAlignment="Top" Height="28" Width="133" FontWeight="Bold" FontSize="14" FontFamily="Comic Sans MS" Click="Button_Click_2" />
+    </Grid>
+</Window>

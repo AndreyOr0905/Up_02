@@ -1,0 +1,104 @@
+﻿<Window x:Class="ЧитайГород.WindowAdmin"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ЧитайГород"
+        mc:Ignorable="d"
+        Title="Окно администратора" Height="450" Width="810"
+        Icon="/Images/icon.ico">
+    <Grid>
+        <Button Content="Назад" Background = "#ABCFCE" HorizontalAlignment="Left" Margin="10,369,0,0" VerticalAlignment="Top" Height="28" Width="86" FontWeight="Bold" FontSize="14" Click="Button_Click" FontFamily="Comic Sans MS" />
+        <Label Background = "#ABCFCE" Content="Окно администратора" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top" FontSize="14" FontWeight="Bold" FontFamily="Comic Sans MS"/>
+        <Label x:Name="fio_polzovat" Foreground="#546F94" Content="ФИО" HorizontalAlignment="Right" Margin="0,8,10,0" VerticalAlignment="Top" FontSize="16" FontWeight="Bold" FontFamily="Comic Sans MS"/>
+        <ListView x:Name="MyListView" Margin="210,56,10,66" Background="#ABCFCE" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" MouseDoubleClick="MyListView_MouseDoubleClick">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="{x:Type ListViewItem}">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Setter Property="Margin" Value="0,0,0,10"/>
+                    <Setter Property="Padding" Value="0"/>
+                    <Setter Property="Background" Value="White"/>
+                </Style>
+            </ListView.ItemContainerStyle>
+
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Background="{Binding back_Color}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="130"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Фото -->
+                        <Image Grid.Column="0" Source="{Binding displayImage}" Height="120" Width="130" Stretch="Uniform" Margin="8" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+
+                        <!-- Информация о товаре -->
+                        <StackPanel Grid.Column="1" Margin="10,6" VerticalAlignment="Center">
+                            <!-- Категория товара | Наименование товара -->
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                                <TextBlock Text="{Binding categories}" FontSize="14" FontWeight="Bold" Foreground="Black"/>
+                                <TextBlock Text=" | " FontSize="14" FontWeight="Bold" Foreground="Black"/>
+                                <TextBlock Text="{Binding name}" FontSize="14" FontWeight="Bold" Foreground="Black"/>
+                            </StackPanel>
+
+                            <!-- Описание товара -->
+                            <TextBlock Text="{Binding description, StringFormat=Описание товара: \{0\}}" TextWrapping="Wrap" Foreground="Black" Margin="0,1"/>
+
+                            <!-- Производитель -->
+                            <TextBlock Text="{Binding manafacturer, StringFormat=Производитель: \{0\}}" Foreground="Black" Margin="0,1"/>
+
+                            <!-- Поставщик -->
+                            <TextBlock Text="{Binding supplier, StringFormat=Поставщик: \{0\}}" Foreground="Black" Margin="0,1"/>
+
+                            <!-- Цена -->
+                            <StackPanel Orientation="Horizontal" Margin="0,1">
+                                <TextBlock Text="Цена: " Foreground="Black"/>
+                                <TextBlock Text="{Binding base_price, StringFormat=\{0:N2\} руб.}" 
+                                Foreground="Red" 
+                                TextDecorations="Strikethrough" 
+                                Margin="0,0,6,0"
+                                Visibility="{Binding Скидки}"/>
+                                <TextBlock Text="{Binding itog_price, StringFormat=\{0:N2\} руб.}" Foreground="Black"/>
+                            </StackPanel>
+
+                            <!-- Единица измерения -->
+                            <TextBlock Text="{Binding unit, StringFormat=Единица измерения: \{0\}}" Foreground="Black" Margin="0,1"/>
+
+                            <TextBlock Text="{Binding quantity, StringFormat=Количество на складе: \{0\}}" Foreground="Black" Margin="0,1"/>
+                        </StackPanel>
+
+                        <!-- Действующая скидка -->
+                        <StackPanel Grid.Column="2" Margin="5" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="Действующая" FontSize="12" Foreground="Black" HorizontalAlignment="Center"/>
+                            <TextBlock Text="скидка" FontSize="12" Foreground="Black" HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding discount, StringFormat=\{0\}%}" FontSize="14" Foreground="Black" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        <Label Foreground="#546F94" Content="Сортировка цены" HorizontalAlignment="Left" Margin="10,56,0,0" VerticalAlignment="Top" FontSize="14" FontWeight="Bold" FontFamily="Comic Sans MS"/>
+        <ComboBox x:Name="sort_price" HorizontalAlignment="Left" Margin="10,92,0,0" VerticalAlignment="Top" Width="162" SelectionChanged="sort_price_SelectionChanged">
+            <ComboBoxItem>По возрастанию</ComboBoxItem>
+            <ComboBoxItem>По убыванию</ComboBoxItem>
+        </ComboBox>
+        <Label Foreground="#546F94" Content="Сортировка количества" HorizontalAlignment="Left" Margin="8,123,0,0" VerticalAlignment="Top" FontSize="14" FontWeight="Bold" FontFamily="Comic Sans MS"/>
+        <ComboBox x:Name="sort_quantity" HorizontalAlignment="Left" Margin="8,158,0,0" VerticalAlignment="Top" Width="162" SelectionChanged="sort_quantity_SelectionChanged">
+            <ComboBoxItem>По возрастанию</ComboBoxItem>
+            <ComboBoxItem>По убыванию</ComboBoxItem>
+        </ComboBox>
+        <Label Foreground="#546F94" Content="Фильтрация скидки" HorizontalAlignment="Left" Margin="10,188,0,0" VerticalAlignment="Top" FontSize="14" FontWeight="Bold" FontFamily="Comic Sans MS"/>
+        <ComboBox x:Name="filtr_discount" HorizontalAlignment="Left" Margin="8,228,0,0" VerticalAlignment="Top" Width="162" SelectionChanged="filtr_discount_SelectionChanged">
+            <ComboBoxItem>Все диапазоны</ComboBoxItem>
+            <ComboBoxItem>0 - 12,99%</ComboBoxItem>
+            <ComboBoxItem>13- 16,99%</ComboBoxItem>
+            <ComboBoxItem>17 и более</ComboBoxItem>
+        </ComboBox>
+        <Label Foreground="#546F94" Content="Поиск товара" HorizontalAlignment="Left" Margin="10,261,0,0" VerticalAlignment="Top" FontSize="14" FontWeight="Bold" FontFamily="Comic Sans MS"/>
+        <TextBox x:Name="poisk_tovar" HorizontalAlignment="Left" Margin="10,296,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="180" Height="59" TextChanged="poisk_tovar_TextChanged"/>
+        <Button Content="Заказы" Background = "#ABCFCE" HorizontalAlignment="Left" Margin="104,369,0,0" VerticalAlignment="Top" Height="28" Width="86" FontWeight="Bold" FontSize="14" FontFamily="Comic Sans MS" Click="Button_Click_3" />
+        <Button Content="Добавить товар" Background = "#ABCFCE" HorizontalAlignment="Left" Margin="665,373,0,0" VerticalAlignment="Top" Height="28" Width="135" FontWeight="Bold" FontSize="14" FontFamily="Comic Sans MS" Click="Button_Click_1" />
+        <Button Content="Удалить товар" Background = "#ABCFCE" HorizontalAlignment="Left" Margin="525,373,0,0" VerticalAlignment="Top" Height="28" Width="135" FontWeight="Bold" FontSize="14" FontFamily="Comic Sans MS" Click="Button_Click_2"/>
+    </Grid>
+</Window>
